@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Calm of Chaos — An Ode to Randomness</title>
+  <title>The Calm of Chaos: An Ode to Randomness</title>
   <meta name="description" content="An interactive meditation on the unexpected beauty of randomness, from fractals and flowing currents to strange attractors and bell curves." />
-  <meta property="og:title" content="The Calm of Chaos — An Ode to Randomness" />
+  <meta property="og:title" content="The Calm of Chaos: An Ode to Randomness" />
   <meta property="og:description" content="Interactive studies of chance, chaos, and the patterns that emerge." />
   <meta property="og:url" content="https://ai-may-i.com/calm-of-chaos/" />
   <link rel="canonical" href="https://ai-may-i.com/calm-of-chaos/" />
@@ -557,7 +557,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     body, h1, h2, p { margin: 0; }
     a { color: inherit; text-decoration: none; }
     button, input { font: inherit; }
-    a:focus-visible, button:focus-visible, input:focus-visible {
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
       outline: 2px solid var(--gold); outline-offset: 4px;
     }
     ::selection { background: rgba(212,180,131,.25); }
@@ -582,6 +582,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .whitespace-nowrap { white-space: nowrap; }
     .relative { position: relative; }
     .pointer-events-none { pointer-events: none; }
+    .pointer-events-auto { pointer-events: auto; }
     .mx-auto { margin-left: auto; margin-right: auto; }
     .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
     .max-w-2xl { max-width: 42rem; }
@@ -596,6 +597,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     #top-nav > a { font-size: 1.25rem; letter-spacing: .02em; }
     #top-nav > div { display: flex; gap: 1.5rem; font-size: .64rem; letter-spacing: .14em; }
+    #top-nav::after { content: ''; position: absolute; top: 100%; left: 0; width: 100%; height: 1px; transform-origin: left; transform: scaleX(var(--scroll-progress, 0)); background: linear-gradient(90deg, var(--gold), var(--sage), var(--blue)); }
     #top-nav a:hover, #closing a:hover { color: var(--gold); }
     #hero { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; }
     #hero-canvas, #hero > div:first-of-type { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -644,6 +646,50 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .study-controls .control-group { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
     .study-canvas { touch-action: pan-y; }
     .study-canvas.paintable { touch-action: none; cursor: crosshair; }
+    /* A small, navigable gallery inspired by the exhibition's studies. */
+    #hero { isolation: isolate; background: radial-gradient(ellipse at 75% 40%, #192a33 0, #10151c 38%, #0d1015 75%); }
+    #hero .hero-stage { width: min(100%, 1500px); max-width: none; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 2rem; padding: 8rem clamp(1.5rem, 5vw, 5rem) 6rem; text-align: left; }
+    #hero .hero-copy { max-width: 35rem; }
+    #hero .hero-copy h1 { font-size: clamp(4.5rem, 8vw, 7.7rem); }
+    #hero .hero-copy > p:nth-of-type(2) { margin-left: 0; }
+    .hero-kicker { display: flex; align-items: center; gap: .75rem; }
+    .hero-kicker::before { content: ''; width: 2rem; height: 1px; background: var(--gold); }
+    #hero .scroll-cue { align-items: flex-start; }
+    .hero-exhibit { position: relative; min-width: 0; aspect-ratio: 1.2; perspective: 1300px; }
+    .hero-exhibit::before { content: ''; position: absolute; inset: 14%; background: radial-gradient(ellipse, rgba(102,146,153,.22), transparent 70%); filter: blur(35px); }
+    .hero-panel { position: absolute; overflow: hidden; border: 1px solid rgba(212,224,225,.2); border-radius: 12px; background: linear-gradient(145deg, rgba(31,39,47,.96), rgba(11,14,20,.96)); box-shadow: 0 25px 65px rgba(0,0,0,.4), inset 0 1px rgba(255,255,255,.07); transition: transform .45s, border-color .45s; }
+    .hero-panel:hover { border-color: rgba(212,180,131,.7); }
+    .hero-panel svg { display: block; width: 100%; height: auto; }
+    .hero-panel-label { position: absolute; bottom: .8rem; left: 1rem; right: 1rem; display: flex; justify-content: space-between; color: rgba(234,230,223,.68); font: .6rem/1.4 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .hero-panel-main { inset: 12% 9% 13% 10%; transform: rotateY(-12deg) rotateZ(-4deg); }
+    .hero-panel-main:hover { transform: rotateY(-6deg) rotateZ(-2deg) translateY(-6px); }
+    .hero-panel-fractal { width: 37%; left: 0; bottom: 3%; transform: rotate(-5deg); }
+    .hero-panel-fractal:hover { transform: rotate(-3deg) translateY(-8px); }
+    .hero-panel-pattern { width: 38%; right: 0; top: 4%; transform: rotate(4deg); }
+    .hero-panel-pattern:hover { transform: rotate(2deg) translateY(-8px); }
+    .hero-panel-main .orbit-line { stroke-dasharray: 6 8; animation: orbit-drift 12s linear infinite; }
+    @keyframes orbit-drift { to { stroke-dashoffset: -140; } }
+    main section .grid > div:has(> .space-y-4) > .space-y-4 {
+      padding: 1.3rem 1.4rem; border: 1px solid rgba(212,180,131,.15);
+      border-radius: 1.2rem 1.2rem 1.2rem .25rem;
+      background: linear-gradient(145deg, rgba(31,39,46,.76), rgba(17,21,28,.72));
+      box-shadow: 0 18px 50px rgba(0,0,0,.16);
+      color: rgba(234,230,223,.88); line-height: 1.75;
+    }
+    .gallery-frame { border-color: rgba(191,205,207,.17); background: linear-gradient(145deg, #151d25, #090b0f); }
+    .gallery-frame:hover { border-color: rgba(212,180,131,.35); }
+    .deep-dive { margin-top: 1rem; border: 1px solid rgba(143,169,152,.24); border-radius: .8rem; background: rgba(143,169,152,.06); overflow: hidden; }
+    .deep-dive summary { padding: .85rem 1rem; cursor: pointer; color: #b7c8bb; font: .7rem 'JetBrains Mono', monospace; letter-spacing: .04em; list-style: none; }
+    .deep-dive summary::-webkit-details-marker { display: none; }
+    .deep-dive summary::after { content: '+'; float: right; color: var(--gold); font-size: 1rem; line-height: .8; }
+    .deep-dive[open] summary::after { content: '−'; }
+    .deep-dive summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+    .deep-dive > div { padding: 0 1rem 1rem; color: rgba(234,230,223,.82); font-size: .88rem; line-height: 1.7; }
+    .deep-dive p + p { margin-top: .8rem; }
+    .deep-dive strong { color: var(--gold); font-weight: 500; }
+    .deep-dive a { color: #d7bc91; text-decoration: underline; text-underline-offset: .2em; }
+    #brusselator-canvas { cursor: grab; touch-action: none; }
+    #brusselator-canvas:active { cursor: grabbing; }
     #closing .mt-16 { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); gap: 1rem; font-size: .68rem; letter-spacing: .12em; }
     #closing .mt-16 a + a { margin-left: auto; }
     @media (min-width: 1024px) {
@@ -656,6 +702,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     @media (max-width: 1023px) {
       .grid > .order-1 { order: 1; }
       .grid > .order-2 { order: 2; }
+      #hero .hero-stage { grid-template-columns: 1fr; text-align: center; padding-top: 7rem; }
+      #hero .hero-copy { margin: 0 auto; }
+      #hero .hero-copy > p:nth-of-type(2) { margin-left: auto; }
+      #hero .hero-kicker { justify-content: center; }
+      #hero .scroll-cue { align-items: center; }
+      .hero-exhibit { width: min(100%, 620px); margin: 0 auto; }
     }
     @media (max-width: 700px) {
       #top-nav { padding: 1rem 1.5rem; }
@@ -663,6 +715,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       #hero h1 { font-size: clamp(3.6rem, 15vw, 5rem); }
       main section { padding-top: 5rem; padding-bottom: 5rem; }
       .gallery-frame > div:first-child { aspect-ratio: 4 / 3; }
+      .hero-panel-label { font-size: .5rem; left: .5rem; right: .5rem; bottom: .4rem; letter-spacing: 0; white-space: nowrap; }
       .control-bar > .flex-1 { max-width: none; }
       #closing .mt-16 { flex-direction: column; }
       #closing .mt-16 a + a { margin-left: 0; }
@@ -671,6 +724,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       html { scroll-behavior: auto; }
       .scroll-cue { animation: none; }
       .js-ready .reveal { opacity: 1; transform: none; transition: none; }
+      .hero-panel-main .orbit-line { animation: none; }
     }
   </style>
 </head>
@@ -700,20 +754,44 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <!-- Soft radial vignette for serene legibility -->
     <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(13,16,21,0.22)_0%,rgba(13,16,21,0.72)_70%,rgba(13,16,21,0.96)_100%)]"></div>
 
-    <div class="relative z-10 max-w-3xl mx-auto px-6 text-center">
-      <p class="font-mono text-[11px] tracking-[0.28em] uppercase text-gold/85 mb-6 reveal visible">
-        A Meditation on Randomness &amp; Order
-      </p>
-      <h1 class="font-serif font-light text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] leading-[1.06] tracking-[-0.015em] text-alabaster mb-7 reveal visible" style="transition-delay: 120ms;">
-        The Calm of Chaos
-      </h1>
-      <p class="font-serif italic text-xl sm:text-2xl text-alabaster/78 leading-relaxed max-w-2xl mx-auto mb-12 reveal visible" style="transition-delay: 260ms;">
-        An ode to randomness, uncertainty, and the hidden symmetries that emerge when we stop trying to control every step.
-      </p>
-      <a href="#essay-opening" class="inline-flex flex-col items-center gap-3 text-slateMuted hover:text-gold transition-colors scroll-cue" aria-label="Scroll to Chapter I">
-        <span class="font-mono text-[10px] tracking-[0.24em] uppercase">Begin</span>
-        <span class="w-px h-10 bg-gradient-to-b from-gold/70 to-transparent"></span>
-      </a>
+    <div class="hero-stage">
+      <div class="hero-copy">
+        <p class="hero-kicker font-mono reveal visible">An interactive exhibition</p>
+        <h1 class="font-serif reveal visible">The Calm<br>of <em>Chaos</em></h1>
+        <p class="font-serif italic reveal visible">A little wonder hides inside the unexpected. Come explore the patterns that appear when we let the world play.</p>
+        <a href="#essay-opening" class="scroll-cue" aria-label="Begin exploring">
+          <span class="font-mono uppercase">Step inside</span><span></span>
+        </a>
+      </div>
+      <div class="hero-exhibit" aria-label="Explore featured studies">
+        <a class="hero-panel hero-panel-main" href="#lorenz" aria-label="Explore the Lorenz attractor">
+          <svg viewBox="0 0 640 500" aria-hidden="true">
+            <defs><pattern id="hero-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#90aab0" stroke-opacity=".13"/></pattern><linearGradient id="hero-ink"><stop stop-color="#dfbc83"/><stop offset="1" stop-color="#719db6"/></linearGradient></defs>
+            <rect width="640" height="500" fill="url(#hero-grid)"/>
+            <path d="M320 260 C275 135 137 93 141 222 C145 346 268 368 319 260 C365 151 492 93 499 219 C505 339 382 371 320 260Z" fill="none" stroke="url(#hero-ink)" stroke-width="1.5" opacity=".8"/>
+            <path d="M320 260 C235 88 93 143 154 262 C204 358 285 316 320 260 C355 204 437 103 489 191 C555 302 420 385 320 260Z" fill="none" stroke="url(#hero-ink)" stroke-width="1" opacity=".6"/>
+            <path class="orbit-line" d="M320 260 C294 132 165 123 161 222 C157 327 283 349 320 260 C357 171 478 120 478 220 C478 318 365 342 320 260Z" fill="none" stroke="#ead6ad" stroke-width="2"/>
+            <circle cx="320" cy="260" r="3" fill="#eae6df"/>
+          </svg>
+          <span class="hero-panel-label"><span>01 / The butterfly effect</span><span>Explore ↗</span></span>
+        </a>
+        <a class="hero-panel hero-panel-fractal" href="#chaos-game" aria-label="Explore the chaos game">
+          <svg viewBox="0 0 260 195" aria-hidden="true">
+            <path d="M130 20L237 166H23Z M130 20L77 93H183Z M77 93L50 130H104Z M183 93L156 130H210Z M130 93L103 130H157Z M50 130L37 148H63Z M210 130L197 148H223Z M130 130L117 148H143Z" fill="none" stroke="#d4b483" stroke-opacity=".65" stroke-width="1.2"/>
+            <circle cx="130" cy="20" r="2" fill="#eae6df"/><circle cx="23" cy="166" r="2" fill="#8fa998"/><circle cx="237" cy="166" r="2" fill="#7a9bb0"/>
+          </svg>
+          <span class="hero-panel-label"><span>02 / Chance &amp; form</span><span>↗</span></span>
+        </a>
+        <a class="hero-panel hero-panel-pattern" href="#reaction-diffusion" aria-label="Explore reaction diffusion">
+          <svg viewBox="0 0 260 175" aria-hidden="true">
+            <rect width="260" height="175" fill="#344c48" opacity=".35"/>
+            <g fill="none" stroke="#a9c5b4" stroke-opacity=".7" stroke-width="3" stroke-linecap="round">
+              <path d="M0 22Q30 2 50 23T95 23T145 23T200 23T260 23M0 42Q28 25 48 43T95 43T144 43T197 43T260 43M0 62Q26 46 46 63T94 63T145 63T198 63T260 63M0 82Q25 66 44 83T93 83T144 83T197 83T260 83M0 102Q24 86 43 103T92 103T144 103T198 103T260 103M0 122Q25 106 44 123T94 123T145 123T198 123T260 123"/>
+            </g>
+          </svg>
+          <span class="hero-panel-label"><span>03 / Living patterns</span><span>↗</span></span>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -732,16 +810,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </h2>
         <div class="space-y-6 text-base sm:text-[17px] leading-[1.9] text-alabaster/80 font-light">
           <p>
-            We are taught early to mistrust chance. To the anxious mind, randomness feels like a flaw in the blueprint—an uninvited static that interrupts our neat plans and tidy predictions. We draw straight lines on maps, build clocks to slice time into equal squares, and mistake predictability for peace.
+            Chance can feel messy. We like plans, straight lines, and knowing what comes next.
           </p>
           <p>
-            Yet step outside for a moment and listen. Nature rarely works with a ruler. It paints with turbulence, erosion, and happy accidents. The branching of a river delta, the grain of cedar wood, the quiet curl of steam above tea, and the shifting architecture of clouds are all sculpted by countless small uncertainties.
+            But look at a cloud, a river, or a curl of steam. None follows a perfect script. Together, their tiny changes make shapes we recognize.
           </p>
           <p class="font-serif italic text-2xl sm:text-[1.7rem] text-gold/90 py-4 leading-snug">
-            “Chaos is not the absence of meaning. It is order moving too gracefully to be caged in a straight line.”
+            What if the unexpected is not a problem to solve, but a world to explore?
           </p>
           <p>
-            These living studies wander through mathematics, nature, chemistry, and physics. Some begin with chance, others with simple deterministic rules; each offers a different glimpse of pattern becoming.
+            Pick a study, play with its controls, and see what appears. Open “Look closer” whenever you want to know more.
           </p>
         </div>
         <div class="study-index" aria-label="Explore the studies">
@@ -766,18 +844,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </h2>
           <div class="space-y-4 text-[15.5px] leading-[1.85] text-alabaster/78 font-light">
             <p>
-              Place a few anchor points on a dark plane. Pick one entirely at random. Move halfway toward it and leave a single speck of light. Repeat ten thousand times without looking back.
+              Pick a corner at random. Move halfway toward it. Leave a dot. Now do it again, and again.
             </p>
             <p>
-              Nothing in the rule asks for symmetry. Every individual leap is blind. Yet out of pure repetition and chance, a cathedral of self-similar geometry slowly crystallizes—the <em class="text-alabaster">Sierpiński fractal</em>.
+              Each choice is a surprise. Yet the dots slowly reveal a triangle filled with smaller triangles.
             </p>
             <p class="text-sm text-slateMuted pt-2">
-              Watch how patience transforms scattered noise into quiet mathematical grace.
+              Try a different shape and watch the pattern change.
             </p>
             <p class="text-sm text-slateMuted">
-              The triangle moves halfway each time. The other shapes use different step sizes; the pentagon also avoids choosing the same corner twice in a row.
+              The other shapes use different step sizes. The pentagon also avoids picking the same corner twice in a row.
             </p>
           </div>
+          <details class="deep-dive"><summary>Look closer · the mathematics</summary><div><p><strong>A fractal from chance.</strong> Each new point is halfway between the last point and a randomly chosen vertex. Repeating this rule makes the Sierpiński triangle, a pattern with smaller copies of itself at many scales.</p><p><strong>Try it:</strong> Pause, clear, and slow the pace to see individual steps. The other shapes use different rules, so their patterns are not the same fractal.</p><p><a href="https://mathworld.wolfram.com/ChaosGame.html" target="_blank" rel="noopener noreferrer">Read more at MathWorld ↗</a> (new tab)</p></div></details>
           <div class="mt-8 pt-6 border-t border-alabaster/10 flex items-center justify-between font-mono text-xs text-slateMuted">
             <span>POINTS PLACED</span>
             <span id="chaos-count" class="text-gold tracking-wider">0</span>
@@ -854,12 +933,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </h2>
           <div class="space-y-4 text-[15.5px] leading-[1.85] text-alabaster/78 font-light">
             <p>
-              Watch ink dissolve in still water, or wind comb across a field of tall grass. No single particle holds a map of the whole, yet together they weave luminous currents that never quite repeat.
+              Imagine ink drifting through water. No particle knows the whole picture, but together they make a current.
             </p>
             <p>
-              Here, hundreds of silk-like filaments follow a gently shifting mathematical breeze—an organic vector field inspired by natural flow. Drag your hand across the frame to part the current and watch it quietly mend itself.
+              Move your finger or cursor through the strands. The current parts, then finds its way back.
             </p>
           </div>
+          <details class="deep-dive"><summary>Look closer · natural flow</summary><div><p><strong>A field of directions.</strong> A vector field gives each position a direction. The particles follow those directions as the field slowly changes.</p><p><strong>In this exhibit:</strong> The breeze is an artistic mathematical field inspired by flowing water and air. It is not a fluid dynamics simulation.</p></div></details>
         </div>
       </div>
     </section>
@@ -879,12 +959,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </h2>
           <div class="space-y-4 text-[15.5px] leading-[1.85] text-alabaster/78 font-light">
             <p>
-              In 1963, meteorologist Edward Lorenz discovered that simple atmospheric equations harbor a quiet wonder: <em class="text-alabaster">deterministic chaos</em>. Two starting points separated by a whisper—just <span class="font-mono text-xs text-gold">0.0001</span>—soon trace completely different futures.
+              Two paths start almost together. Their difference is only <span class="font-mono text-xs text-gold">0.0001</span>. Give them time and they wander apart.
             </p>
             <p>
-              And yet, neither ever flies off into madness. Both remain gracefully tethered inside a balanced, timeless butterfly shape: unpredictable in detail, serene in silhouette.
+              Both still trace the same butterfly-like shape. Drag the picture to see it from another angle.
             </p>
           </div>
+          <details class="deep-dive"><summary>Look closer · the physics</summary><div><p><strong>Deterministic chaos.</strong> In Lorenz’s simplified atmospheric model, the equations contain no random choices. Yet tiny differences in starting conditions can grow, making long-term predictions difficult.</p><p><strong>Try it:</strong> Turn the twin trajectory on, reset, and watch the two colors separate. Their paths stay near the same strange attractor.</p><p><a href="https://mathworld.wolfram.com/LorenzAttractor.html" target="_blank" rel="noopener noreferrer">Explore the Lorenz equations ↗</a> (new tab)</p></div></details>
           <div class="mt-8 pt-6 border-t border-alabaster/10 font-mono text-[11px] text-slateMuted space-y-2">
             <div class="flex justify-between"><span>DIVERGENCE Δx₀</span><span class="text-terracotta">0.0001</span></div>
             <div class="flex justify-between"><span>PARAMETERS</span><span class="text-alabaster/70">σ=10 · ρ=28 · β=8/3</span></div>
@@ -957,12 +1038,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </h2>
           <div class="space-y-4 text-[15.5px] leading-[1.85] text-alabaster/78 font-light">
             <p>
-              Each luminous sphere falls through a lattice of pegs and flips an invisible coin at every row—left or right, with no memory and no intention.
+              Each ball takes a series of random left and right turns as it falls.
             </p>
             <p>
-              An individual path is pure caprice. Yet when hundreds arrive together, their collective uncertainty gathers into one of nature’s most peaceful silhouettes: the soft, predictable hill of the Gaussian bell curve.
+              One path is hard to predict. Many paths together form a familiar hill: the bell curve.
             </p>
           </div>
+          <details class="deep-dive"><summary>Look closer · the statistics</summary><div><p><strong>Why the middle?</strong> There are many more ways to make a mix of left and right turns than to turn in the same direction every time. Middle bins therefore tend to collect more balls.</p><p><strong>In this exhibit:</strong> Each turn is an independent, equally likely choice. With enough rows, the binomial distribution resembles a Gaussian bell curve.</p></div></details>
         </div>
       </div>
     </section>
@@ -974,7 +1056,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="lg:col-span-4">
           <p class="font-mono text-gold">Study VI · Quantum physics</p>
           <h2 class="font-serif">The Pattern of Possibility</h2>
-          <div class="space-y-4"><p>One particle arrives at a time, each landing unpredictable. Together, the arrivals reveal a pattern of interference.</p><p>Turn on the which-path detector and the fringes give way to a broader distribution. It is the physical acquisition of path information—not a conscious observer—that changes what can interfere.</p><p class="study-note">A simplified probability model: the moving light is illustrative, not a quantum trajectory.</p></div>
+          <div class="space-y-4"><p>Send particles toward two tiny openings. Each lands in a surprising place. Over time, stripes appear.</p><p>Switch on the detector. When the path can be recorded, the stripes disappear.</p><p class="study-note">The moving light is illustrative, not an actual particle trajectory.</p></div>
+          <details class="deep-dive"><summary>Look closer · the quantum physics</summary><div><p><strong>Why stripes?</strong> When the alternatives remain indistinguishable, their probability amplitudes interfere. Individual arrivals are random, but their accumulated distribution has fringes.</p><p><strong>What changes?</strong> A physical interaction that records which path was taken can destroy the interference. Consciousness is not required. This exhibit samples an idealized distribution rather than solving the full experiment.</p><p><a href="https://www.feynmanlectures.caltech.edu/III_01.html" target="_blank" rel="noopener noreferrer">Read Feynman on quantum behavior ↗</a> (new tab)</p></div></details>
         </div>
         <div class="lg:col-span-8">
           <div class="gallery-frame"><div><canvas id="slit-canvas" class="sim-canvas study-canvas" role="img" aria-label="Particles arrive one by one on a double-slit screen"></canvas></div>
@@ -988,14 +1071,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <section id="brusselator" class="max-w-6xl mx-auto px-6">
       <div class="grid">
         <div class="lg:col-span-8 order-2 lg:order-1">
-          <div class="gallery-frame"><div><canvas id="brusselator-canvas" class="sim-canvas study-canvas" role="img" aria-label="Two concentrations rise and fall in a chemical oscillator"></canvas></div>
-            <div class="control-bar study-controls"><div class="control-group"><label for="brusselator-feed">Feed B</label><input id="brusselator-feed" class="calm-slider" type="range" min="1" max="4" step="0.05" value="3"><span id="brusselator-value" class="study-readout">3.00</span></div><button id="brusselator-pause" class="calm-btn">Pause</button><button id="brusselator-reset" class="calm-btn">Reset</button></div>
+          <div class="gallery-frame"><div><canvas id="brusselator-canvas" class="sim-canvas study-canvas" role="img" aria-label="An illustrative swirling flask changes color as two concentrations oscillate; drag to swirl"></canvas></div>
+            <div class="control-bar study-controls"><div class="control-group"><label for="brusselator-feed">Feed B</label><input id="brusselator-feed" class="calm-slider" type="range" min="1" max="4" step="0.05" value="3"><span id="brusselator-value" class="study-readout">3.00</span></div><button id="brusselator-swirl" class="calm-btn">Swirl</button><button id="brusselator-pause" class="calm-btn">Pause</button><button id="brusselator-reset" class="calm-btn">Reset</button></div>
           </div>
         </div>
         <div class="lg:col-span-4 order-1 lg:order-2">
           <p class="font-mono text-terracotta">Study VII · Chemistry</p>
           <h2 class="font-serif">A Clock Made of Chemistry</h2>
-          <div class="space-y-4"><p>A system supplied with energy and material can maintain a rhythm rather than settle into equilibrium. Ilya Prigogine called such ordered, maintained patterns <em>dissipative structures</em>.</p><p>The Brusselator is a simple theoretical chemical oscillator. Adjust its feed and watch two concentrations trace their changing relationship through time.</p><p class="study-note">A well-mixed mathematical model, not a specific laboratory reaction.</p></div>
+          <div class="space-y-4"><p>Can a chemical mixture keep time? In the right conditions, its ingredients can rise and fall in a steady rhythm.</p><p>Change the feed and watch the colors shift. Drag the flask to swirl its imagined contents.</p><p class="study-note">The flask is an artistic view of a theoretical model, not a real chemical reaction.</p></div>
+          <details class="deep-dive"><summary>Look closer · the chemistry</summary><div><p><strong>A rhythm sustained by flow.</strong> The Brusselator, associated with Ilya Prigogine and René Lefever, is a model of reactions supplied by external chemicals. For the parameters here, changing feed B can take the system from a stable state to sustained oscillations.</p><p><strong>Try it:</strong> At feed B below 2 the model settles. Above 2, the steady state becomes unstable and a sustained cycle can appear. This threshold uses the exhibit’s fixed setting A = 1.</p><p><strong>What am I seeing?</strong> Gold and blue represent two modeled concentrations. The flask, colors, and swirling are illustrative. The graph shows the actual computed concentrations; spatial mixing is not part of this well-mixed model.</p><p><a href="https://en.wikipedia.org/wiki/Brusselator" target="_blank" rel="noopener noreferrer">Explore the Brusselator ↗</a> (new tab)</p></div></details>
         </div>
       </div>
     </section>
@@ -1003,7 +1087,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     <section id="reaction-diffusion" class="max-w-6xl mx-auto px-6">
       <div class="grid">
-        <div class="lg:col-span-4"><p class="font-mono text-sage">Study VIII · Morphogenesis</p><h2 class="font-serif">Nature’s Invisible Brush</h2><div class="space-y-4"><p>Two imagined chemicals react and diffuse at different rates. From a few disturbances, spots and labyrinths grow, split, and meet.</p><p>This Gray–Scott model belongs to the family of reaction–diffusion ideas inspired by Alan Turing’s work on biological pattern formation. Paint a seed into the field and see what unfolds.</p><p class="study-note">An illustrative model: real biological patterns have many causes.</p></div></div>
+        <div class="lg:col-span-4"><p class="font-mono text-sage">Study VIII · Morphogenesis</p><h2 class="font-serif">Nature’s Invisible Brush</h2><div class="space-y-4"><p>What if spots and stripes could grow by themselves?</p><p>Paint a seed into this imaginary chemical mixture. Watch patterns spread, split, and meet.</p></div><details class="deep-dive"><summary>Look closer · the biology</summary><div><p><strong>Reaction meets diffusion.</strong> Chemicals react with one another while spreading through space. When their rates differ, small differences can grow into striking patterns.</p><p><strong>In this exhibit:</strong> The Gray-Scott equations are a playful relative of Alan Turing’s ideas about pattern formation. Real animal markings and other biological forms can have multiple causes.</p><p><a href="https://en.wikipedia.org/wiki/Reaction%E2%80%93diffusion_system" target="_blank" rel="noopener noreferrer">Explore reaction and diffusion ↗</a> (new tab)</p></div></details></div>
         <div class="lg:col-span-8"><div class="gallery-frame"><div><canvas id="reaction-canvas" class="sim-canvas study-canvas paintable" role="img" aria-label="Reaction diffusion patterns; drag to seed chemicals"></canvas></div><div class="control-bar study-controls"><div class="control-group"><label for="reaction-preset">Pattern</label><select id="reaction-preset" class="calm-btn"><option value="coral">Coral</option><option value="spots">Spots</option><option value="waves">Waves</option></select></div><button id="reaction-pause" class="calm-btn">Pause</button><button id="reaction-reset" class="calm-btn">Reseed</button></div></div></div>
       </div>
     </section>
@@ -1011,13 +1095,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     <section id="flocking" class="max-w-6xl mx-auto px-6">
       <div class="grid"><div class="lg:col-span-8 order-2 lg:order-1"><div class="gallery-frame"><div><canvas id="flocking-canvas" class="sim-canvas study-canvas paintable" role="img" aria-label="A flock follows local rules; move your pointer to part it"></canvas></div><div class="control-bar study-controls"><span class="study-note">MOVE OR TOUCH TO PART THE FLOCK</span><button id="flocking-pause" class="calm-btn">Pause</button><button id="flocking-reset" class="calm-btn">Gather again</button></div></div></div>
-        <div class="lg:col-span-4 order-1 lg:order-2"><p class="font-mono text-dustyBlue">Study IX · Collective motion</p><h2 class="font-serif">The Intelligence of Together</h2><div class="space-y-4"><p>No bird conducts a murmuration. Each responds to its neighbors: stay close, align, and make room.</p><p>Here, simple local rules weave a moving whole. Move your hand through the flock and let it find its way back.</p></div></div>
+        <div class="lg:col-span-4 order-1 lg:order-2"><p class="font-mono text-dustyBlue">Study IX · Collective motion</p><h2 class="font-serif">The Intelligence of Together</h2><div class="space-y-4"><p>No bird leads this flock. Each one follows its neighbors and gives them room.</p><p>Move through the flock and watch it find its way back.</p></div><details class="deep-dive"><summary>Look closer · collective motion</summary><div><p><strong>Local rules, global movement.</strong> Each simulated bird adjusts its direction to stay near others, align with them, and avoid crowding. Together these rules can create flock-like motion.</p><p>Real birds use senses and behaviors more complex than this simple model.</p></div></details></div>
       </div>
     </section>
     <div class="max-w-5xl mx-auto px-6"><div class="hairline"></div></div>
 
     <section id="brownian" class="max-w-6xl mx-auto px-6">
-      <div class="grid"><div class="lg:col-span-4"><p class="font-mono text-gold">Study X · Statistical physics</p><h2 class="font-serif">A Dance of Collisions</h2><div class="space-y-4"><p>In a drop of water, countless unseen molecules jostle a visible speck. Their combined collisions send it wandering without a destination.</p><p>Follow one idealized Brownian path. Raise the agitation and the invisible world leaves a livelier signature.</p></div></div>
+      <div class="grid"><div class="lg:col-span-4"><p class="font-mono text-gold">Study X · Statistical physics</p><h2 class="font-serif">A Dance of Collisions</h2><div class="space-y-4"><p>A tiny speck floats in water. Invisible molecules bump into it from every side.</p><p>Follow its wandering trail. Turn up the agitation to make the dance livelier.</p></div><details class="deep-dive"><summary>Look closer · Brownian motion</summary><div><p><strong>Invisible collisions.</strong> Random molecular impacts cause a suspended particle to jiggle. Einstein’s work linked this motion to the existence and size of molecules.</p><p><strong>In this exhibit:</strong> Random steps approximate the motion, and the canvas edges confine the particle.</p></div></details></div>
         <div class="lg:col-span-8"><div class="gallery-frame"><div><canvas id="brownian-canvas" class="sim-canvas study-canvas" role="img" aria-label="A luminous particle traces a random Brownian path"></canvas></div><div class="control-bar study-controls"><div class="control-group"><label for="brownian-heat">Agitation</label><input id="brownian-heat" class="calm-slider" type="range" min="1" max="10" value="4"></div><button id="brownian-pause" class="calm-btn">Pause</button><button id="brownian-reset" class="calm-btn">New path</button></div></div></div>
       </div>
     </section>
@@ -1025,13 +1109,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     <section id="sandpile" class="max-w-6xl mx-auto px-6">
       <div class="grid"><div class="lg:col-span-8 order-2 lg:order-1"><div class="gallery-frame"><div><canvas id="sandpile-canvas" class="sim-canvas study-canvas paintable" role="img" aria-label="An Abelian sandpile; tap to add grains"></canvas></div><div class="control-bar study-controls"><button id="sandpile-add" class="calm-btn">Add grains</button><span class="study-readout">TOPPLES <span id="sandpile-count">0</span></span><button id="sandpile-pause" class="calm-btn">Pause</button><button id="sandpile-reset" class="calm-btn">Clear</button></div></div></div>
-        <div class="lg:col-span-4 order-1 lg:order-2"><p class="font-mono text-terracotta">Study XI · Criticality</p><h2 class="font-serif">The Edge of Change</h2><div class="space-y-4"><p>Grains fall, accumulate, and occasionally topple into their neighbors. One small addition may do almost nothing—or send an avalanche across the pile.</p><p>This is the Abelian sandpile, a simple model of self-organized criticality. Tap to add grains anywhere.</p></div></div>
+        <div class="lg:col-span-4 order-1 lg:order-2"><p class="font-mono text-terracotta">Study XI · Criticality</p><h2 class="font-serif">The Edge of Change</h2><div class="space-y-4"><p>Add a grain. Sometimes nothing happens. Sometimes the pile tumbles.</p><p>Tap the picture to add grains anywhere and see what moves.</p></div><details class="deep-dive"><summary>Look closer · criticality</summary><div><p><strong>A simple rule.</strong> When a cell has at least four grains, it sends one to each neighbor. Grains can leave at the edges. One toppling can trigger others.</p><p>When driven slowly, this mathematical sandpile is a classic model of self-organized criticality. It is not a literal simulation of beach sand.</p></div></details></div>
       </div>
     </section>
     <div class="max-w-5xl mx-auto px-6"><div class="hairline"></div></div>
 
     <section id="double-pendulum" class="max-w-6xl mx-auto px-6">
-      <div class="grid"><div class="lg:col-span-4"><p class="font-mono text-dustyBlue">Study XII · Deterministic chaos</p><h2 class="font-serif">A Line That Never Repeats</h2><div class="space-y-4"><p>Two connected pendulums obey ordinary equations of motion, yet their long-term dance is exquisitely sensitive to where it begins.</p><p>Drag the glowing bob and release it. Its passage leaves a ribbon of light—a calligraphy written by gravity.</p></div></div>
+      <div class="grid"><div class="lg:col-span-4"><p class="font-mono text-dustyBlue">Study XII · Deterministic chaos</p><h2 class="font-serif">A Line That Never Repeats</h2><div class="space-y-4"><p>Two pendulums swing together. A tiny change in their starting position can lead to a very different dance.</p><p>Drag the glowing bob, let go, and watch it draw.</p></div><details class="deep-dive"><summary>Look closer · the mechanics</summary><div><p><strong>Rules without randomness.</strong> Both arms follow deterministic equations of motion. At energetic starting conditions, their coupled movement can be chaotic and highly sensitive to initial angles.</p><p><strong>In this exhibit:</strong> A numerical solver advances an idealized pair of equal-length, equal-mass pendulums.</p></div></details></div>
         <div class="lg:col-span-8"><div class="gallery-frame"><div><canvas id="pendulum-canvas" class="sim-canvas study-canvas paintable" role="img" aria-label="A double pendulum leaves a fading trail; drag the bob to set its starting position"></canvas></div><div class="control-bar study-controls"><span class="study-note">DRAG THE BOB TO RELEASE</span><button id="pendulum-pause" class="calm-btn">Pause</button><button id="pendulum-reset" class="calm-btn">Reset</button></div></div></div>
       </div>
     </section>
@@ -1039,13 +1123,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     <section id="phyllotaxis" class="max-w-6xl mx-auto px-6">
       <div class="grid"><div class="lg:col-span-8 order-2 lg:order-1"><div class="gallery-frame"><div><canvas id="phyllotaxis-canvas" class="sim-canvas study-canvas" role="img" aria-label="Seeds arranged by a configurable divergence angle"></canvas></div><div class="control-bar study-controls"><div class="control-group"><label for="phyllotaxis-angle">Angle</label><input id="phyllotaxis-angle" class="calm-slider" type="range" min="110" max="155" step="0.001" value="137.508"><span id="phyllotaxis-value" class="study-readout">137.508°</span></div><button id="phyllotaxis-golden" class="calm-btn">Golden angle</button><button id="phyllotaxis-pause" class="calm-btn">Pause</button><button id="phyllotaxis-reset" class="calm-btn">Bloom again</button></div></div></div>
-        <div class="lg:col-span-4 order-1 lg:order-2"><p class="font-mono text-sage">Study XIII · Botanical geometry</p><h2 class="font-serif">A Garden of Angles</h2><div class="space-y-4"><p>Place each seed a little farther from the center, turning by the same angle each time. At some angles they form spokes; near the golden angle, interlacing spirals appear.</p><p>Similar arrangements occur in sunflowers and pinecones, although plant growth is more intricate than this simple packing model.</p></div></div>
+        <div class="lg:col-span-4 order-1 lg:order-2"><p class="font-mono text-sage">Study XIII · Botanical geometry</p><h2 class="font-serif">A Garden of Angles</h2><div class="space-y-4"><p>Turn a little, place a seed, and repeat. Soon, a flower appears.</p><p>Move the angle slider. Watch spokes become spirals and back again.</p></div><details class="deep-dive"><summary>Look closer · plant geometry</summary><div><p><strong>The golden angle.</strong> An angle near 137.508 degrees spreads successive positions around a circle without short repeating cycles. The resulting arrangement often reveals interlacing spirals.</p><p>Sunflowers and pinecones can show related arrangements, but living plant growth is more complex than this simple model.</p></div></details></div>
       </div>
     </section>
     <div class="max-w-5xl mx-auto px-6"><div class="hairline"></div></div>
 
     <section id="chladni" class="max-w-6xl mx-auto px-6">
-      <div class="grid"><div class="lg:col-span-4"><p class="font-mono text-gold">Study XIV · Resonance</p><h2 class="font-serif">Sound Made Visible</h2><div class="space-y-4"><p>On a vibrating plate, grains gather where motion is smallest: the nodal lines of a resonant mode. A different mode draws a different constellation.</p><p>Choose a mode and watch the grains find an idealized pattern. The optional chime is an artistic accompaniment, not the plate’s calculated frequency.</p></div></div>
+      <div class="grid"><div class="lg:col-span-4"><p class="font-mono text-gold">Study XIV · Resonance</p><h2 class="font-serif">Sound Made Visible</h2><div class="space-y-4"><p>Sprinkle sand on a vibrating plate. The grains collect along quiet lines.</p><p>Choose another mode and watch a new pattern emerge. Play a chime if you like.</p></div><details class="deep-dive"><summary>Look closer · resonance</summary><div><p><strong>Nodes and vibration.</strong> A vibrating plate can support standing-wave patterns. Grains tend to gather near nodal lines, where the plate moves least.</p><p><strong>In this exhibit:</strong> The geometry is idealized. The optional chime is an artistic accompaniment, not a calculated physical frequency.</p></div></details></div>
         <div class="lg:col-span-8"><div class="gallery-frame"><div><canvas id="chladni-canvas" class="sim-canvas study-canvas" role="img" aria-label="Grains settle along the nodal lines of a vibrating plate"></canvas></div><div class="control-bar study-controls"><div class="control-group"><label for="chladni-mode">Mode</label><select id="chladni-mode" class="calm-btn"><option value="2,1">2 : 1</option><option value="3,1">3 : 1</option><option value="3,2">3 : 2</option><option value="4,1">4 : 1</option></select></div><button id="chladni-chime" class="calm-btn">Play chime</button><button id="chladni-pause" class="calm-btn">Pause</button><button id="chladni-reset" class="calm-btn">Scatter</button></div></div></div>
       </div>
     </section>
@@ -1053,7 +1137,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     <section id="percolation" class="max-w-6xl mx-auto px-6">
       <div class="grid"><div class="lg:col-span-8 order-2 lg:order-1"><div class="gallery-frame"><div><canvas id="percolation-canvas" class="sim-canvas study-canvas" role="img" aria-label="Water travels through connected open cells in a percolation grid"></canvas></div><div class="control-bar study-controls"><div class="control-group"><label for="percolation-porosity">Porosity</label><input id="percolation-porosity" class="calm-slider" type="range" min="20" max="90" value="59"><span id="percolation-value" class="study-readout">59%</span></div><span id="percolation-status" class="study-readout"></span><button id="percolation-reset" class="calm-btn">New stone</button></div></div></div>
-        <div class="lg:col-span-4 order-1 lg:order-2"><p class="font-mono text-terracotta">Study XV · Phase transitions</p><h2 class="font-serif">Kintsugi Rivers</h2><div class="space-y-4"><p>Imagine a stone made of randomly open and closed cells. Water can travel only through connected openings. As porosity rises, isolated pockets begin to meet.</p><p>For an infinite square lattice, the site-percolation threshold is about 59.3%. This finite stone may connect above or below it; every new stone is a different roll of chance.</p></div></div>
+        <div class="lg:col-span-4 order-1 lg:order-2"><p class="font-mono text-terracotta">Study XV · Phase transitions</p><h2 class="font-serif">Kintsugi Rivers</h2><div class="space-y-4"><p>Imagine water finding a way through a stone full of tiny openings.</p><p>Open more spaces and see whether a golden path can reach the bottom.</p></div><details class="deep-dive"><summary>Look closer · percolation</summary><div><p><strong>When paths connect.</strong> Each cell is open with a chosen probability. Water reaches only open cells connected to the top by their edges.</p><p>For an infinite square lattice, a spanning cluster emerges near 59.3% open cells. A finite grid can connect above or below that threshold. Each new stone is a fresh random sample.</p></div></details></div>
       </div>
     </section>
     <div class="max-w-5xl mx-auto px-6"><div class="hairline"></div></div>
@@ -1069,7 +1153,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </h2>
         <div class="space-y-6 text-[16.5px] leading-[1.95] text-alabaster/80 font-light">
           <p>
-            Perhaps stillness was never waiting inside rigid certainty. Perhaps it lives right here—inside the drift of the current, the bend of the branch, the gentle unfolding of days we could not have scripted in advance.
+            Perhaps calm is not about knowing exactly what comes next. Perhaps it is finding room to wonder.
           </p>
           <p class="font-serif italic text-2xl sm:text-3xl text-alabaster/92 leading-snug py-4">
             We are made of stardust, small decisions, and fortunate accidents.<br />
@@ -1138,12 +1222,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       });
     }, { threshold: 0.12 });
 
+    document.querySelectorAll('main section .grid > div').forEach((el) => el.classList.add('reveal'));
     document.documentElement.classList.add('js-ready');
     document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
     // Subtle nav backdrop on scroll
     const topNav = document.getElementById('top-nav');
     window.addEventListener('scroll', () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      topNav.style.setProperty('--scroll-progress', scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0);
       if (window.scrollY > 80) {
         topNav.style.background = 'rgba(13, 16, 21, 0.72)';
         topNav.style.backdropFilter = 'blur(12px)';
@@ -1991,8 +2078,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     (function brusselator() {
       const slider = document.getElementById('brusselator-feed');
       const value = document.getElementById('brusselator-value');
-      let x, y, history;
-      function reset() { x = 1.2; y = 2.8; history = []; }
+      let x, y, history, time, spin, rotation, eddies;
+      function reset() {
+        x = 1.2; y = 2.8; history = []; time = 0; spin = .008; rotation = 0;
+        eddies = Array.from({length: 16}, (_, i) => ({
+          angle: Math.random() * Math.PI * 2, radius: .12 + Math.random() * .85,
+          size: .12 + Math.random() * .17, phase: Math.random() * Math.PI * 2,
+          blue: i % 2 === 0
+        }));
+      }
       slider.addEventListener('input', () => { value.textContent = Number(slider.value).toFixed(2); });
       function draw(s) {
         const {ctx,width:w,height:h} = s;
@@ -2004,18 +2098,102 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             x += dx*dt; y += dy*dt;
           }
           history.push([x,y]); if (history.length > 450) history.shift();
+          time += .018;
+          rotation += spin;
+          spin += (.008 - spin) * .025;
         }
         ctx.fillStyle = '#090b0f'; ctx.fillRect(0,0,w,h);
-        ctx.strokeStyle = 'rgba(234,230,223,.08)'; ctx.lineWidth = 1;
-        for (let i=1;i<5;i++) { ctx.beginPath(); ctx.moveTo(w*.08,h*i/5); ctx.lineTo(w*.94,h*i/5); ctx.stroke(); }
+        const cx=w*.5, top=h*.07, neck=w*.065, shoulder=h*.23, bottom=h*.67, base=w*.23;
+        const flask = new Path2D();
+        flask.moveTo(cx-neck,top);
+        flask.lineTo(cx+neck,top);
+        flask.lineTo(cx+neck,shoulder);
+        flask.lineTo(cx+base,bottom-h*.045);
+        flask.quadraticCurveTo(cx+base*1.1,bottom,cx+base*.82,bottom);
+        flask.lineTo(cx-base*.82,bottom);
+        flask.quadraticCurveTo(cx-base*1.1,bottom,cx-base,bottom-h*.045);
+        flask.lineTo(cx-neck,shoulder);
+        flask.closePath();
+
+        const halo=ctx.createRadialGradient(cx,h*.48,0,cx,h*.48,w*.32);
+        halo.addColorStop(0,'rgba(108,150,155,.16)'); halo.addColorStop(1,'rgba(9,11,15,0)');
+        ctx.fillStyle=halo;ctx.fillRect(0,0,w,h*.75);
+        ctx.save();ctx.clip(flask);
+        ctx.fillStyle='rgba(121,155,168,.10)';ctx.fillRect(cx-base*1.2,top,base*2.4,bottom);
+        const surface=h*.34+Math.sin(time*.7)*h*.006;
+        ctx.beginPath();ctx.moveTo(cx-base*1.1,surface);
+        for(let i=0;i<=40;i++) {
+          const xx=cx-base*1.1+base*2.2*i/40;
+          ctx.lineTo(xx,surface+Math.sin(i*.22+time)*h*.006);
+        }
+        ctx.lineTo(cx+base*1.1,bottom);ctx.lineTo(cx-base*1.1,bottom);ctx.closePath();ctx.clip();
+        const liquid=ctx.createLinearGradient(0,surface,0,bottom);
+        liquid.addColorStop(0,'rgba(41,85,100,.88)');liquid.addColorStop(1,'rgba(25,51,68,.96)');
+        ctx.fillStyle=liquid;ctx.fillRect(cx-base*1.2,surface,base*2.4,bottom-surface);
+        const gold=Math.min(1,Math.max(.15,x/3.5)), blue=Math.min(1,Math.max(.15,y/4.5));
+        for(const e of eddies) {
+          const angle=e.angle+rotation*(e.blue?1:-.7)+Math.sin(time*.35+e.phase)*.5;
+          const ex=cx+Math.cos(angle)*base*e.radius*.85;
+          const ey=h*.51+Math.sin(angle*.9+e.phase)*h*.12*e.radius;
+          const radius=Math.min(w,h)*e.size;
+          const gradient=ctx.createRadialGradient(ex,ey,0,ex,ey,radius);
+          gradient.addColorStop(0,e.blue?`rgba(98,196,211,${.18+blue*.48})`:`rgba(242,167,98,${.14+gold*.52})`);
+          gradient.addColorStop(1,e.blue?'rgba(75,138,159,0)':'rgba(210,144,103,0)');
+          ctx.fillStyle=gradient;ctx.fillRect(ex-radius,ey-radius,radius*2,radius*2);
+        }
+        ctx.strokeStyle='rgba(222,235,219,.28)';ctx.lineWidth=1;
+        for(let i=0;i<5;i++) {
+          ctx.beginPath();
+          for(let j=0;j<=50;j++) {
+            const u=j/50, px=cx-base*.8+u*base*1.6;
+            const py=h*(.40+i*.045)+Math.sin(u*7+time*1.3+i)*h*.008;
+            if(j===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+          }
+          ctx.stroke();
+        }
+        for(let i=0;i<12;i++) {
+          const phase=(time*.035+i*.137)%1;
+          const bx=cx+Math.sin(i*3.1+time*.45)*base*.7*(1-phase*.3);
+          const by=bottom-phase*(bottom-surface);
+          ctx.beginPath();ctx.arc(bx,by,1.2+(i%3)*.65,0,Math.PI*2);
+          ctx.fillStyle=`rgba(221,235,226,${.16+(1-phase)*.25})`;ctx.fill();
+        }
+        ctx.restore();
+        ctx.strokeStyle='rgba(214,231,229,.7)';ctx.lineWidth=1.5;ctx.stroke(flask);
+        ctx.strokeStyle='rgba(234,230,223,.45)';ctx.lineWidth=2;
+        ctx.beginPath();ctx.moveTo(cx-neck*1.15,top);ctx.lineTo(cx+neck*1.15,top);ctx.stroke();
+        ctx.strokeStyle='rgba(234,230,223,.24)';ctx.lineWidth=2;
+        ctx.beginPath();ctx.moveTo(cx-neck*.8,top+h*.035);ctx.lineTo(cx-neck*.8,shoulder);ctx.lineTo(cx-base*.83,bottom-h*.065);ctx.stroke();
+        ctx.fillStyle='rgba(234,230,223,.5)';ctx.font='10px "JetBrains Mono", monospace';
+        ctx.fillText('DRAG TO SWIRL',16,24);
+        ctx.fillText('ILLUSTRATIVE MIXTURE',16,h*.70);
+
+        const graphTop=h*.76, graphHeight=h*.18;
+        ctx.strokeStyle = 'rgba(234,230,223,.12)'; ctx.lineWidth = 1;
+        for (let i=0;i<3;i++) { ctx.beginPath(); ctx.moveTo(w*.08,graphTop+graphHeight*i/2); ctx.lineTo(w*.94,graphTop+graphHeight*i/2); ctx.stroke(); }
         for (let c=0;c<2;c++) {
           ctx.beginPath();
-          history.forEach((v,i) => { const px=w*.08+i/450*w*.86, py=h*.88-Math.min(v[c],6)/6*h*.76; if (i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py); });
+          history.forEach((v,i) => { const px=w*.08+i/450*w*.86, py=graphTop+graphHeight-Math.min(v[c],6)/6*graphHeight; if (i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py); });
           ctx.strokeStyle = c ? '#7a9bb0' : '#d4b483'; ctx.lineWidth = 1.6; ctx.stroke();
         }
-        ctx.font = '11px "JetBrains Mono", monospace'; ctx.fillStyle = '#d4b483'; ctx.fillText('X',w*.08,24); ctx.fillStyle = '#7a9bb0'; ctx.fillText('Y',w*.08+30,24);
+        ctx.font = '10px "JetBrains Mono", monospace'; ctx.fillStyle = '#d4b483'; ctx.fillText('X',w*.08,h*.73); ctx.fillStyle = '#7a9bb0'; ctx.fillText('Y',w*.08+30,h*.73);
       }
-      study('brusselator',draw,reset);
+      const state=study('brusselator',draw,reset);
+      document.getElementById('brusselator-swirl').addEventListener('click',()=>{
+        if(state.running) spin=Math.min(.09,spin+.045);
+        else rotation+=.3;
+      });
+      let lastX=null;
+      state.canvas.addEventListener('pointerdown',event=>{
+        lastX=event.clientX; state.canvas.setPointerCapture(event.pointerId);
+      });
+      state.canvas.addEventListener('pointermove',event=>{
+        if(lastX===null) return;
+        if(state.running) spin=Math.max(-.09,Math.min(.09,spin+(event.clientX-lastX)*.0015));
+        else rotation+=(event.clientX-lastX)*.008;
+        lastX=event.clientX;
+      });
+      for(const type of ['pointerup','pointercancel','lostpointercapture']) state.canvas.addEventListener(type,()=>{lastX=null;});
     })();
 
     (function reactionDiffusion() {
