@@ -35,8 +35,13 @@
 }
 .warning h2 { font-family: 'Fraunces', serif; font-weight: 800; font-size: 24px; line-height: 1.25; margin-bottom: 10px; }
 .warning p { margin-top: 10px; }
+.warning ol { margin: 8px 0 0 22px; }
+.warning li { margin-top: 6px; }
+.warning li .code-block { margin: 10px 0; }
 .warning .code-block { white-space: pre-wrap; overflow-wrap: anywhere; }
 .warning code, .checksums code { font-family: 'SF Mono', ui-monospace, monospace; font-size: 13px; overflow-wrap: anywhere; }
+.warning code { font-size: 14px; }
+.warning a { text-decoration: underline; }
 .checksums { margin-top: 20px; font-size: 14px; color: var(--ink-soft); }
 .checksums p { margin-top: 8px; }
 .checksums code { display: block; }
@@ -68,12 +73,19 @@
         </nav>
     </header>
 
-    <section class="warning" aria-label="Security warning">
-        <h2>Security warning: read this before you install</h2>
-        <p><strong>Every Dispatch version so far is open to your whole network. From version 1.4.6 on, including the 1.4.17 offered here, anyone on that network can run programs on your Mac.</strong> Its background service listens on every network connection (port 9876) and asks for no sign-in.</p>
-        <p><strong>Who is exposed:</strong> everyone who has installed Dispatch, whenever their Mac shares a network with other people or devices, at home, at work or in a café.</p>
-        <p>This applies to the download, the source zip and the code on GitHub offered here. A fixed release is being prepared. Until it is out, we advise against installing.</p>
-        <p><strong>Already installed it?</strong> Quitting the app does not stop the service. Stop it, and keep it from starting again, by running these two lines in Terminal:</p>
+    <section class="warning" aria-label="Upgrade note">
+        <h2>Have a version before 1.4.21? Upgrade now</h2>
+        <p><strong>Every Dispatch version before 1.4.21 can be reached from your network. From version 1.4.6 on, anyone on that network can run programs on your Mac.</strong> Version 1.4.21 fixes this: its background service answers only your own Mac, and only programs that hold its token.</p>
+        <p>Dispatch does not update itself, and quitting the app does not stop the old service. To upgrade:</p>
+        <ol>
+            <li>Quit Dispatch, download version 1.4.21 below, and drag it to Applications in place of the old app.</li>
+            <li>If you turned the background service off, as this page has advised, turn it back on in Terminal. The line does no harm if you never did.
+                <div class="code-block">launchctl enable gui/$(id -u)/com.dispatch.daemon</div>
+            </li>
+            <li>Open Dispatch once from Applications. That replaces the old service with the new one.</li>
+        </ol>
+        <p><strong>Installed from source, or use the hooks or MCP server?</strong> Also update <code>~/Code/Manager</code>: run <code>git pull</code> there, or move that folder aside and unzip the new source as shown in <a href="#install">the install steps</a>. Then do step 2 and run the installer again.</p>
+        <p><strong>Not upgrading yet?</strong> Stop the old service, and keep it from starting again, with these two lines in Terminal:</p>
         <div class="code-block">launchctl disable gui/$(id -u)/com.dispatch.daemon
 launchctl bootout gui/$(id -u)/com.dispatch.daemon</div>
     </section>
@@ -90,20 +102,20 @@ launchctl bootout gui/$(id -u)/com.dispatch.daemon</div>
                 <span class="pill">macOS 14+</span>
                 <span class="pill">Apple Silicon</span>
                 <span class="pill">Open source</span>
-                <span class="pill">v1.4.17</span>
+                <span class="pill">v1.4.21</span>
             </div>
             <div class="actions">
-                <a class="btn" href="https://github.com/S-KSM/Manager/releases/download/v1.4.17/Dispatch-1.4.17_53c760d-arm64.dmg">
+                <a class="btn" href="https://github.com/S-KSM/Manager/releases/download/v1.4.21/Dispatch-1.4.21_421c3a2-arm64.dmg">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    Download for Mac (DMG, 46 MB)
+                    Download for Mac (DMG, 49 MB)
                 </a>
-                <a class="btn btn-soft" href="dispatch-source.zip" download>Download source (3.8 MB)</a>
+                <a class="btn btn-soft" href="dispatch-source.zip" download>Download source (3.9 MB)</a>
                 <a class="btn btn-soft" href="https://github.com/S-KSM/Manager" target="_blank" rel="noopener">View on GitHub</a>
             </div>
             <div class="checksums">
                 <strong>SHA-256 checksums</strong> (compare with <code style="display: inline">shasum -a 256 &lt;file&gt;</code>). A match shows the file is the one published here, not that it is safe.
-                <p>Dispatch-1.4.17_53c760d-arm64.dmg<code>ce70152f2ff8cc6c7884038b3912264e7d7154d88c16ae0b79a5ca77806b4053</code></p>
-                <p>dispatch-source.zip<code>7539f23cc866490f919c78a2e7279e161b28aabdc3377ff11a556dca640169f2</code></p>
+                <p>Dispatch-1.4.21_421c3a2-arm64.dmg<code>283e5117156642e5289b06879cfb3c3ba0ccde1355137a2020c00752abd19eca</code></p>
+                <p>dispatch-source.zip<code>8f044497af95432b1eee7d5dc1a1ac5bf1ee474000438a9689aa869a39a6b869</code></p>
             </div>
         </div>
     </section>
@@ -150,7 +162,7 @@ launchctl bootout gui/$(id -u)/com.dispatch.daemon</div>
         </div>
     </section>
 
-    <section style="margin-top: 56px;">
+    <section id="install" style="margin-top: 56px;">
         <span class="section-label">✺ install (60 seconds)</span>
         <div class="install-steps">
             <ol>
@@ -179,7 +191,7 @@ claude</div>
             </ol>
         </div>
         <div class="callout">
-            <strong>Prereqs:</strong> macOS 14+ on Apple Silicon, Xcode command-line tools, Node.js 18+, and the <code>claude</code> CLI. The installer never sudoes — if a step needs elevation it prints a clear instruction.
+            <strong>Prereqs:</strong> macOS 14+ on Apple Silicon, Xcode command-line tools, Node.js 22+, and the <code>claude</code> CLI. The installer never sudoes — if a step needs elevation it prints a clear instruction.
         </div>
         <div class="callout">
             <strong>Uninstall:</strong> <code>bash ~/Code/Manager/bin/uninstall.sh</code> removes the launchd agent, hooks, app, and state under <code>~/.claude/dispatch/</code>.
@@ -188,7 +200,7 @@ claude</div>
 
     <section style="margin-top: 56px;">
         <span class="section-label">✺ where state lives</span>
-        <p style="color: var(--ink-soft); margin-top: 8px; max-width: 720px;">State is stored in files on your Mac, but the service is <strong>not</strong> limited to your Mac: in every version so far it listens on every network connection on port 9876 with no sign-in (see the warning at the top).</p>
+        <p style="color: var(--ink-soft); margin-top: 8px; max-width: 720px;">State is stored in files on your Mac, and from version 1.4.21 the service answers only your Mac, at <code>127.0.0.1:9876</code>. Every request except the health check needs a token, kept in <code>~/.claude/dispatch/token</code> and readable only by you. For older versions, see the upgrade note at the top.</p>
         <div class="code-block">~/.claude/dispatch/
 ├── db.sqlite           <span class="c"># workstream registry, intercepts, skill proposals, reports</span>
 ├── events/&lt;id&gt;.jsonl   <span class="c"># append-only event log per workstream</span>
