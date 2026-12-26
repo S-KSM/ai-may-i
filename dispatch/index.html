@@ -25,7 +25,7 @@
 .lex p { color: var(--ink-soft); font-size: 15px; line-height: 1.55; }
 .code-block {
     background: #1a1a1a; color: #f5efe0; border-radius: 14px;
-    padding: 18px 22px; margin-top: 16px; overflow-x: auto;
+    padding: 18px 22px; margin-top: 16px; overflow-x: auto; white-space: pre;
     font-family: 'SF Mono', ui-monospace, monospace; font-size: 14px; line-height: 1.55;
 }
 .code-block .c { color: #8a8578; }
@@ -38,7 +38,7 @@
 .warning ol { margin: 8px 0 0 22px; }
 .warning li { margin-top: 6px; }
 .warning li .code-block { margin: 10px 0; }
-.warning .code-block { white-space: pre-wrap; overflow-wrap: anywhere; }
+.install-steps .code-block { margin-bottom: 14px; }
 .warning code, .checksums code { font-family: 'SF Mono', ui-monospace, monospace; font-size: 13px; overflow-wrap: anywhere; }
 .warning code { font-size: 14px; }
 .warning a { text-decoration: underline; }
@@ -166,22 +166,24 @@ launchctl bootout gui/$(id -u)/com.dispatch.daemon</div>
         <span class="section-label">✺ install (60 seconds)</span>
         <div class="install-steps">
             <ol>
-                <li><strong>Get the source.</strong> Either clone the repo or unzip the download:
-<div class="code-block"><span class="c"># option a — git</span>
-git clone https://github.com/S-KSM/Manager.git ~/Code/Manager
-
-<span class="c"># option b — download</span>
-curl -L https://ai-may-i.com/dispatch/dispatch-source.zip -o /tmp/dispatch.zip
-unzip /tmp/dispatch.zip -d ~/Code &amp;&amp; mv ~/Code/dispatch ~/Code/Manager</div>
+                <li><strong>Get the source.</strong> Either clone the repo:
+<div class="code-block">git clone https://github.com/S-KSM/Manager.git ~/Code/Manager</div>
+                Or download it and unzip it. This is the same file as the source button above, so the second line should print the checksum shown there:
+<div class="code-block">curl -fL https://github.com/S-KSM/ai-may-i/raw/main/dispatch/dispatch-source.zip -o /tmp/dispatch.zip
+shasum -a 256 /tmp/dispatch.zip
+unzip /tmp/dispatch.zip -d ~/Code
+mv ~/Code/dispatch ~/Code/Manager</div>
                 </li>
-                <li><strong>Run the installer.</strong> Idempotent and confirms each step. Builds the daemon, builds the macOS app, copies it to <code>/Applications</code>, wires hooks into <code>~/.claude/settings.json</code>, registers the launchd agent, migrates legacy v1.1.x state.
+                <li><strong>Run the installer.</strong> Idempotent and confirms each step. Builds the daemon, builds the macOS app, copies it to <code>/Applications</code>, wires hooks into <code>~/.claude/settings.json</code>, registers the launchd agent, migrates legacy v1.1.x state. Check the prereqs below first: building the app takes the full Xcode.
 <div class="code-block">bash ~/Code/Manager/bin/install.sh</div>
                 Dry-run prereq check first: <code>bash bin/install.sh --check-only</code>. Skip the app build: <code>--skip-app</code>. Auto-approve: <code>--yes</code>.
                 </li>
-                <li><strong>(Optional) Enable Updates.</strong> For LLM-written weekly / monthly summaries:
-<div class="code-block">export ANTHROPIC_API_KEY=sk-ant-...
-<span class="c"># or run a local model:</span>
-brew install ollama &amp;&amp; ollama serve &amp;&amp; ollama pull qwen3:8b</div>
+                <li><strong>(Optional) Enable Updates.</strong> For LLM-written weekly / monthly summaries, set a Claude API key:
+<div class="code-block">export ANTHROPIC_API_KEY=sk-ant-...</div>
+                Or run a local model:
+<div class="code-block">brew install ollama
+brew services start ollama
+ollama pull qwen3:8b</div>
                 </li>
                 <li><strong>Use Claude in any project.</strong> Dispatch derives the workstream from the git-root basename:
 <div class="code-block">cd ~/Code/some-project
@@ -191,7 +193,14 @@ claude</div>
             </ol>
         </div>
         <div class="callout">
-            <strong>Prereqs:</strong> macOS 14+ on Apple Silicon, Xcode command-line tools, Node.js 22+, and the <code>claude</code> CLI. The installer never sudoes — if a step needs elevation it prints a clear instruction.
+            <strong>Prereqs:</strong> macOS 14+ on Apple Silicon, Xcode command-line tools, Node.js 22+, <code>jq</code>, and the <code>claude</code> CLI. The installer never sudoes — if a step needs elevation it prints a clear instruction.
+        </div>
+        <div class="callout">
+            <strong>To build the app too:</strong> the full Xcode app, opened once to finish its setup, and Node.js 22 itself, because an app built with a newer Node.js cannot start its own service. Then run these two lines before the installer. They select Xcode and fetch the copy of Node.js that goes inside the app:
+            <div class="code-block">sudo xcode-select -s /Applications/Xcode.app
+bash ~/Code/Manager/bin/fetch-node.sh</div>
+            <p style="margin-top: 14px;"><strong>Or skip the build:</strong> install the Mac download above, then set up the hooks and MCP server with this line:</p>
+            <div class="code-block">bash ~/Code/Manager/bin/install.sh --skip-app</div>
         </div>
         <div class="callout">
             <strong>Uninstall:</strong> <code>bash ~/Code/Manager/bin/uninstall.sh</code> removes the launchd agent, hooks, app, and state under <code>~/.claude/dispatch/</code>.
