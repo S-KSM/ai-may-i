@@ -199,7 +199,8 @@ claude</div>
             <strong>To build the app too:</strong> the full Xcode app, opened once to finish its setup, and Node.js 22 itself, because an app built with a newer Node.js cannot start its own service. Then run these two lines before the installer. They select Xcode and fetch the copy of Node.js that goes inside the app:
             <div class="code-block">sudo xcode-select -s /Applications/Xcode.app
 bash ~/Code/Manager/bin/fetch-node.sh</div>
-            <p style="margin-top: 14px;"><strong>Or skip the build:</strong> install the Mac download above, and run <code>bash ~/Code/Manager/bin/install.sh --skip-app</code> for the hooks and MCP server.</p>
+            <p style="margin-top: 14px;"><strong>Or skip the build:</strong> install the Mac download above, then set up the hooks and MCP server with this line:</p>
+            <div class="code-block">bash ~/Code/Manager/bin/install.sh --skip-app</div>
         </div>
         <div class="callout">
             <strong>Uninstall:</strong> <code>bash ~/Code/Manager/bin/uninstall.sh</code> removes the launchd agent, hooks, app, and state under <code>~/.claude/dispatch/</code>.
