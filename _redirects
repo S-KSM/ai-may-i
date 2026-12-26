@@ -1,0 +1,8 @@
+# Repository files that Pages would otherwise serve. A percent-encoded spelling
+# (/RELEASE%5FNOTES.md) still gets through, since rules match before decoding;
+# accepted because the repository is public.
+/RELEASE_NOTES.md / 302
+/.gitmodules / 302
+/.gitignore / 302
+/classics/.DS_Store / 302
+/classics/alice_wonderland/.DS_Store / 302
