@@ -70,11 +70,12 @@
 
     <section class="warning" aria-label="Security warning">
         <h2>Security warning: read this before you install</h2>
-        <p><strong>Every Dispatch version so far, including the 1.4.17 offered here, lets anyone on your network run programs on your Mac.</strong> Its background service listens on every network connection (port 9876) and asks for no sign-in.</p>
+        <p><strong>Every Dispatch version so far is open to your whole network. From version 1.4.6 on, including the 1.4.17 offered here, anyone on that network can run programs on your Mac.</strong> Its background service listens on every network connection (port 9876) and asks for no sign-in.</p>
+        <p><strong>Who is exposed:</strong> everyone who has installed Dispatch, whenever their Mac shares a network with other people or devices, at home, at work or in a café.</p>
         <p>This applies to the download, the source zip and the code on GitHub offered here. A fixed release is being prepared. Until it is out, we advise against installing.</p>
         <p><strong>Already installed it?</strong> Quitting the app does not stop the service. Stop it, and keep it from starting again, by running these two lines in Terminal:</p>
-        <div class="code-block">launchctl bootout gui/$(id -u)/com.dispatch.daemon
-launchctl disable gui/$(id -u)/com.dispatch.daemon</div>
+        <div class="code-block">launchctl disable gui/$(id -u)/com.dispatch.daemon
+launchctl bootout gui/$(id -u)/com.dispatch.daemon</div>
     </section>
 
     <section class="app-hero">
@@ -187,7 +188,7 @@ claude</div>
 
     <section style="margin-top: 56px;">
         <span class="section-label">✺ where state lives</span>
-        <p style="color: var(--ink-soft); margin-top: 8px; max-width: 720px;">Your data stays in files on your Mac. The service is <strong>not</strong> limited to your Mac: in every version so far it listens on every network connection on port 9876 with no sign-in (see the warning at the top).</p>
+        <p style="color: var(--ink-soft); margin-top: 8px; max-width: 720px;">State is stored in files on your Mac, but the service is <strong>not</strong> limited to your Mac: in every version so far it listens on every network connection on port 9876 with no sign-in (see the warning at the top).</p>
         <div class="code-block">~/.claude/dispatch/
 ├── db.sqlite           <span class="c"># workstream registry, intercepts, skill proposals, reports</span>
 ├── events/&lt;id&gt;.jsonl   <span class="c"># append-only event log per workstream</span>
