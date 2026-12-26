@@ -1,12 +1,11 @@
-# Report-only until a trial on the live domain: Cloudflare injects its own inline
-# bot-check script there, which local copies do not have. Browsers ignore
-# frame-ancestors in a report-only policy, so X-Frame-Options is what blocks framing.
-# Each sha256 is of one inline script; editing that script means recomputing it.
+# script-src allows inline scripts because Cloudflare adds its own bot-check script to
+# every page, different each time, so no hash can name it. Do not add a hash or nonce
+# here: browsers then ignore 'unsafe-inline' and the bot check stops working.
 /*
   X-Frame-Options: DENY
-  Content-Security-Policy-Report-Only: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com 'sha256-63gaeO6owzw8du1g/q2m64R032LEt5aOXFdAxW/qdw4=' 'sha256-mQXXp5hvJMk7eEmE4UHqPWfAyob9yCxigV/a1d10ks0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-src https://utteranc.es; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-src https://utteranc.es; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 # Must stay after /*: a detach only removes what earlier rules added.
 /classics/*
-  ! Content-Security-Policy-Report-Only
-  Content-Security-Policy-Report-Only: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com 'sha256-7SM8uhLXtxT8x5ypunVlgZIhn0flu6DECke6RxdwpFE=' 'sha256-9iZtqzVJf8qnedqqlWFJNBXqMvMrCcDW/Ml2u598eLo=' 'sha256-Fl+xejVJ1KCXUdl36qJpLV39JZ0T7PJE+S2RM6c5Q50=' 'sha256-OV2p3l98NDf4ouiIG2mKsq4aFZ9g1exH6m2bPQ6XKNA=' 'sha256-Tn3XfpIKn6u3JieE1+2F7W3JSc73tDC2NaBhhCWKv2g=' 'sha256-nxUTVCNA8bz1bFCabPZgMCc+1nsq6gzQ46LxPBSaxYE=' 'sha256-vzm4BkLRQezRZJ6JM72GVh9KHe97Xpj+g1vPW78gV9w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
