@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="p:domain_verify" content="4e47933dbd1b9fc2947f3228d4cbd5af"/>
 <title>Dispatch — mission control for AI agents · ai, may I?</title>
-<meta name="description" content="Dispatch is air-traffic-control for AI agents on your Mac. Live monitoring, methodology trace, and mid-flight intercepts for Claude Code sessions. Local-only, open source.">
+<meta name="description" content="Dispatch is air-traffic-control for AI agents on your Mac. Live monitoring, methodology trace, and mid-flight intercepts for Claude Code sessions. Open source. Security warning: current versions are open to your network.">
 <meta property="og:title" content="Dispatch — mission control for AI agents">
-<meta property="og:description" content="Air-traffic-control for AI agents on your Mac. Watch the radar, trace methodology, intercept mid-flight. Local-only, open source.">
+<meta property="og:description" content="Air-traffic-control for AI agents on your Mac. Watch the radar, trace methodology, intercept mid-flight. Open source.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ai-may-i.com/dispatch/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,6 +29,17 @@
     font-family: 'SF Mono', ui-monospace, monospace; font-size: 14px; line-height: 1.55;
 }
 .code-block .c { color: #8a8578; }
+.warning {
+    background: var(--card); border: 2px solid var(--coral); border-radius: 18px;
+    padding: 22px 26px; margin-bottom: 8px; font-size: 16px;
+}
+.warning h2 { font-family: 'Fraunces', serif; font-weight: 800; font-size: 24px; line-height: 1.25; margin-bottom: 10px; }
+.warning p { margin-top: 10px; }
+.warning .code-block { white-space: pre-wrap; overflow-wrap: anywhere; }
+.warning code, .checksums code { font-family: 'SF Mono', ui-monospace, monospace; font-size: 13px; overflow-wrap: anywhere; }
+.checksums { margin-top: 20px; font-size: 14px; color: var(--ink-soft); }
+.checksums p { margin-top: 8px; }
+.checksums code { display: block; }
 .callout {
     background: var(--bg-alt); border-left: 3px solid var(--coral);
     border-radius: 8px; padding: 16px 20px; margin-top: 20px;
@@ -57,6 +68,16 @@
         </nav>
     </header>
 
+    <section class="warning" aria-label="Security warning">
+        <h2>Security warning: read this before you install</h2>
+        <p><strong>Every Dispatch version so far is open to your whole network. From version 1.4.6 on, including the 1.4.17 offered here, anyone on that network can run programs on your Mac.</strong> Its background service listens on every network connection (port 9876) and asks for no sign-in.</p>
+        <p><strong>Who is exposed:</strong> everyone who has installed Dispatch, whenever their Mac shares a network with other people or devices, at home, at work or in a café.</p>
+        <p>This applies to the download, the source zip and the code on GitHub offered here. A fixed release is being prepared. Until it is out, we advise against installing.</p>
+        <p><strong>Already installed it?</strong> Quitting the app does not stop the service. Stop it, and keep it from starting again, by running these two lines in Terminal:</p>
+        <div class="code-block">launchctl disable gui/$(id -u)/com.dispatch.daemon
+launchctl bootout gui/$(id -u)/com.dispatch.daemon</div>
+    </section>
+
     <section class="app-hero">
         <div class="icon-block">
             <img src="icon.png" alt="Dispatch app icon" width="200" height="200">
@@ -68,7 +89,6 @@
             <div class="pills">
                 <span class="pill">macOS 14+</span>
                 <span class="pill">Apple Silicon</span>
-                <span class="pill">Local-only</span>
                 <span class="pill">Open source</span>
                 <span class="pill">v1.4.17</span>
             </div>
@@ -80,18 +100,17 @@
                 <a class="btn btn-soft" href="dispatch-source.zip" download>Download source (3.8 MB)</a>
                 <a class="btn btn-soft" href="https://github.com/S-KSM/Manager" target="_blank" rel="noopener">View on GitHub</a>
             </div>
+            <div class="checksums">
+                <strong>SHA-256 checksums</strong> (compare with <code style="display: inline">shasum -a 256 &lt;file&gt;</code>). A match shows the file is the one published here, not that it is safe.
+                <p>Dispatch-1.4.17_53c760d-arm64.dmg<code>ce70152f2ff8cc6c7884038b3912264e7d7154d88c16ae0b79a5ca77806b4053</code></p>
+                <p>dispatch-source.zip<code>7539f23cc866490f919c78a2e7279e161b28aabdc3377ff11a556dca640169f2</code></p>
+            </div>
         </div>
     </section>
 
     <section style="margin-top: 32px;">
         <div class="callout">
-            <strong>First launch — Gatekeeper warning.</strong> Dispatch is not yet notarized, so macOS shows <em>"Apple could not verify Dispatch is free of malware"</em> and offers only <em>Move to Trash</em> / <em>Done</em>. To allow it:
-            <ol style="margin: 10px 0 0 18px; padding: 0;">
-                <li>Click <strong>Done</strong> on the warning (do <em>not</em> Move to Trash).</li>
-                <li>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll to the bottom — you'll see <em>"Dispatch was blocked…"</em> with an <strong>Open Anyway</strong> button.</li>
-                <li>Click <strong>Open Anyway</strong>, authenticate, then re-launch Dispatch.</li>
-            </ol>
-            <div style="margin-top: 10px;">Or, from a terminal: <code>xattr -dr com.apple.quarantine /Applications/Dispatch.app</code>. Notarized builds land in a future release.</div>
+            <strong>First launch.</strong> Dispatch is not notarized by Apple, so macOS warns that it cannot verify the app and blocks it.
         </div>
     </section>
 
@@ -169,7 +188,7 @@ claude</div>
 
     <section style="margin-top: 56px;">
         <span class="section-label">✺ where state lives</span>
-        <p style="color: var(--ink-soft); margin-top: 8px; max-width: 720px;">Everything local-only. The daemon binds to <code>localhost:9876</code>. No auth, no remote access in v1 (both arrive in v1.5 with the iOS client).</p>
+        <p style="color: var(--ink-soft); margin-top: 8px; max-width: 720px;">State is stored in files on your Mac, but the service is <strong>not</strong> limited to your Mac: in every version so far it listens on every network connection on port 9876 with no sign-in (see the warning at the top).</p>
         <div class="code-block">~/.claude/dispatch/
 ├── db.sqlite           <span class="c"># workstream registry, intercepts, skill proposals, reports</span>
 ├── events/&lt;id&gt;.jsonl   <span class="c"># append-only event log per workstream</span>
