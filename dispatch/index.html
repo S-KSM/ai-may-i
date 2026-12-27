@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="p:domain_verify" content="4e47933dbd1b9fc2947f3228d4cbd5af"/>
 <title>Dispatch — mission control for AI agents · ai, may I?</title>
-<meta name="description" content="Dispatch is air-traffic-control for AI agents on your Mac. Live monitoring, methodology trace, and mid-flight intercepts for Claude Code sessions. Open source. Security warning: current versions are open to your network.">
+<meta name="description" content="Dispatch is air-traffic-control for AI agents on your Mac. Live monitoring, methodology trace, and mid-flight intercepts for Claude Code sessions. Open source.">
 <meta property="og:title" content="Dispatch — mission control for AI agents">
 <meta property="og:description" content="Air-traffic-control for AI agents on your Mac. Watch the radar, trace methodology, intercept mid-flight. Open source.">
 <meta property="og:type" content="website">
@@ -39,6 +39,8 @@
 .warning li { margin-top: 6px; }
 .warning li .code-block { margin: 10px 0; }
 .install-steps .code-block { margin-bottom: 14px; }
+.install-steps a, .autonomous a { text-decoration: underline; }
+.autonomous p { color: var(--ink-soft); margin-top: 20px; max-width: 720px; }
 .warning code, .checksums code { font-family: 'SF Mono', ui-monospace, monospace; font-size: 13px; overflow-wrap: anywhere; }
 .warning code { font-size: 14px; }
 .warning a { text-decoration: underline; }
@@ -177,14 +179,15 @@ mv ~/Code/dispatch ~/Code/Manager</div>
                 </li>
                 <li><strong>Run the installer.</strong> Idempotent and confirms each step. Builds the daemon, builds the macOS app, copies it to <code>/Applications</code>, wires hooks into <code>~/.claude/settings.json</code>, registers the launchd agent, migrates legacy v1.1.x state. Check the prereqs below first: building the app takes the full Xcode.
 <div class="code-block">bash ~/Code/Manager/bin/install.sh</div>
-                Dry-run prereq check first: <code>bash bin/install.sh --check-only</code>. Skip the app build: <code>--skip-app</code>. Auto-approve: <code>--yes</code>.
+                Dry-run prereq check first: <code>bash ~/Code/Manager/bin/install.sh --check-only</code>. Skip the app build: <code>--skip-app</code>. Auto-approve: <code>--yes</code>.
                 </li>
-                <li><strong>(Optional) Enable Updates.</strong> For LLM-written weekly / monthly summaries, set a Claude API key:
-<div class="code-block">export ANTHROPIC_API_KEY=sk-ant-...</div>
-                Or run a local model:
+                <li><strong>(Optional) Enable Updates.</strong> For LLM-written weekly / monthly summaries, use Claude or a local model. For Claude, open Dispatch, choose Settings → Providers, paste your key under <strong>Anthropic API key</strong>, and click Save. A key exported in Terminal does not reach the background service. Then choose Updates → New update, pick Claude, and type a model from <a href="https://platform.claude.com/docs/en/models/overview" target="_blank" rel="noopener">Anthropic's list</a>, such as <code>claude-sonnet-5-6</code>. The one Dispatch 1.4.22 uses if you leave it blank is not on that list.
+                <p style="margin-top: 14px;">For a local model, install it with Ollama:</p>
 <div class="code-block">brew install ollama
 brew services start ollama
 ollama pull qwen3:8b</div>
+                Then in Settings → Providers, pick Ollama, set <strong>Model</strong> to <code>qwen3:8b</code> and <strong>Local LLM URL</strong> to <code>http://localhost:11434</code>, and click Save. In New update, pick Local (Ollama).
+                <p style="margin-top: 14px;">Scheduled updates in 1.4.22 ignore these settings and fail, so create each one with New update for now.</p>
                 </li>
                 <li><strong>Use Claude in any project.</strong> Dispatch derives the workstream from the git-root basename:
 <div class="code-block">cd ~/Code/some-project
@@ -219,11 +222,17 @@ bash ~/Code/Manager/bin/fetch-node.sh</div>
 └── scheduler.json      <span class="c"># weekly / monthly report cron config</span></div>
     </section>
 
-    <section style="margin-top: 56px;">
+    <section class="autonomous" style="margin-top: 56px;">
         <span class="section-label">✺ autonomous mode (v1.4, optional)</span>
         <p style="color: var(--ink-soft); margin-top: 8px; max-width: 720px;">By default Dispatch is purely <em>observational</em> — you launch <code>claude</code>, Dispatch watches. With a <code>WORKFLOW.md</code> it also drives: an orchestrator polls a tracker (Linear or a mock JSON file), claims tickets, and spawns <code>claude</code> per turn inside per-issue workspaces. Same hooks, same event store, same Radar / Trace / Intercept.</p>
-        <div class="code-block">export LINEAR_TOKEN=lin_api_...
-dispatch start --workflow ~/dispatch/WORKFLOW.md</div>
+        <p>It runs from the source, so do <a href="#install">install steps</a> 1 and 2 first. Save the <a href="https://github.com/S-KSM/Manager#autonomous-mode-optional-v14" target="_blank" rel="noopener">example in the README</a> as <code>~/dispatch/WORKFLOW.md</code> and put in your Linear project. Under <code>agent:</code>, add this line, because Claude Code now rejects the command Dispatch 1.4.22 uses without it:</p>
+        <div class="code-block">  command: claude --print --verbose --output-format stream-json</div>
+        <p>Then run these lines in Terminal and keep the window open. The first one stops the usual background service, which uses the same port:</p>
+        <div class="code-block">launchctl bootout gui/$(id -u)/com.dispatch.daemon
+export LINEAR_TOKEN=lin_api_...
+node ~/Code/Manager/daemon/dist/index.js start --workflow ~/dispatch/WORKFLOW.md</div>
+        <p>To go back to watching only, press Control-C there and start the usual service again:</p>
+        <div class="code-block">launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.dispatch.daemon.plist</div>
     </section>
 
     <section style="margin: 56px 0 20px;">
