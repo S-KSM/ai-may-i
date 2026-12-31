@@ -37,7 +37,6 @@
     padding: 18px 22px; margin-top: 16px; overflow-x: auto; white-space: pre;
     font-family: 'SF Mono', ui-monospace, monospace; font-size: 14px; line-height: 1.55;
 }
-.code-block .c { color: #8a8eb0; }
 .callout {
     background: var(--bg-alt); border-left: 3px solid var(--amber-lock);
     border-radius: 8px; padding: 16px 20px; margin-top: 20px;
@@ -170,12 +169,12 @@
     <section style="margin-top: 56px;">
         <span class="section-label">✺ how it talks to your agents</span>
         <p style="color: var(--ink-soft); margin-top: 8px; max-width: 720px;">A single MCP server — <code>nao-mcp</code> — exposes the brain. Wire it into Claude Desktop, Cursor, or your own MCP client and your tools start asking before they interrupt.</p>
-        <div class="code-block"><span class="c"># ~/Library/Application Support/Claude/claude_desktop_config.json</span>
-{
+        <p style="color: var(--ink-soft); margin-top: 14px; max-width: 720px;">For Claude Desktop, this goes in <code>~/Library/Application Support/Claude/<wbr>claude_desktop_config.json</code>. Change <code>/Users/you/Code/EEG_Agentic</code> to the full path of your copy of the project. A path that starts with <code>~</code> does not work inside this file.</p>
+        <div class="code-block">{
   "mcpServers": {
     "nao-brain": {
       "command": "uv",
-      "args": ["--directory", "~/Code/EEG_Agentic", "run", "nao-mcp"],
+      "args": ["--directory", "/Users/you/Code/EEG_Agentic", "run", "nao-mcp"],
       "env": { "NAO_SOURCE": "muse" }
     }
   }
